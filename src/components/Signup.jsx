@@ -8,7 +8,7 @@ function Signup() {
         {
             username:"",
             email:"",
-            password:"",
+            password:""
         }
     )
 
@@ -23,15 +23,18 @@ function Signup() {
 
     const handleSubmit =async(e)=>{
         e.preventDefault();
+        console.log("Form data being sent:", formData);
         try{
-            await axios.post("/signup",formData);
-            alert("signup succesful");
+            const response = await axios.post("/signup",formData);
+            console.log("Signup response:", response.data);
+            alert("signup successful");
             navigate("/login");
-
         }
         catch(err){
-            alert("signup failed")
-            console.log(err);
+            console.error("Signup error:", err);
+            console.error("Error response:", err.response?.data);
+            console.error("Error status:", err.response?.status);
+            alert("signup failed: " + (err.response?.data?.message || err.message));
         }
     }
   return (

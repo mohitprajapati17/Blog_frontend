@@ -4,12 +4,24 @@ const instance  = axios.create({
 });
 
 instance.interceptors.request.use((config )=>{
-    const token =localStorage.getItem("token");
-    if(token){
-        config.headers.Authorization=`Bearer ${token}`;
+    const token = localStorage.getItem("JWT_TOKEN");
 
-    }
-    return config;
+  // Skip adding token for public endpoints
+  const publicPaths = ["/signup", "/login"];
+  const isPublic = publicPaths.some((path) => config.url?.includes(path));
+
+  if (token && !isPublic) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
+  console.log("Request config:", {
+    url: config.url,
+    method: config.method,
+    headers: config.headers,
+    data: config.data,
+  });
+
+  return config;
 })
 
 export default instance;
